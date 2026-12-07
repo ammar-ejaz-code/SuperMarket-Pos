@@ -49,6 +49,7 @@ export default function ExpensesPage() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [dateBounds, setDateBounds] = useState<{ startOfMonth: number; startOfToday: number } | null>(null);
 
   // Form State
   const [formCategory, setFormCategory] = useState<ExpenseCategory>("SUPPLIES");
@@ -74,6 +75,11 @@ export default function ExpensesPage() {
   };
 
   useEffect(() => {
+    const now = new Date();
+    setDateBounds({
+      startOfMonth: new Date(now.getFullYear(), now.getMonth(), 1).getTime(),
+      startOfToday: new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime(),
+    });
     loadExpenses();
   }, []);
 
@@ -152,17 +158,17 @@ export default function ExpensesPage() {
   });
 
   // KPI Calculations
-  const now = new Date();
-  const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
-  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const monthTotal = dateBounds
+    ? expenses
+        .filter((e) => new Date(e.expenseDate).getTime() >= dateBounds.startOfMonth)
+        .reduce((sum, e) => sum + e.amount, 0)
+    : 0;
 
-  const monthTotal = expenses
-    .filter((e) => new Date(e.expenseDate).getTime() >= startOfMonth)
-    .reduce((sum, e) => sum + e.amount, 0);
-
-  const todayTotal = expenses
-    .filter((e) => new Date(e.expenseDate).getTime() >= startOfToday)
-    .reduce((sum, e) => sum + e.amount, 0);
+  const todayTotal = dateBounds
+    ? expenses
+        .filter((e) => new Date(e.expenseDate).getTime() >= dateBounds.startOfToday)
+        .reduce((sum, e) => sum + e.amount, 0)
+    : 0;
 
   const drawerTotal = expenses
     .filter((e) => e.paidFromCashDrawer)
