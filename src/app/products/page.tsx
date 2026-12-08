@@ -292,10 +292,10 @@ export default function ProductsPage() {
                           </span>
                         </td>
                         <td className="py-3 px-4 text-right font-mono text-slate-400">
-                          ${p.costPrice.toFixed(2)}
+                          Rs. {p.costPrice.toFixed(2)}
                         </td>
                         <td className="py-3 px-4 text-right font-mono font-bold text-white">
-                          ${p.sellingPrice.toFixed(2)}
+                          Rs. {p.sellingPrice.toFixed(2)}
                           <span className="text-[10px] text-slate-500 ml-1">/{p.unit}</span>
                         </td>
                         <td className="py-3 px-4 text-center font-mono text-slate-300">
@@ -453,7 +453,7 @@ export default function ProductsPage() {
               {/* Pricing & Tax */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block font-semibold text-slate-300 mb-1">Cost Price ($)</label>
+                  <label className="block font-semibold text-slate-300 mb-1">Cost Price (PKR)</label>
                   <input
                     type="number"
                     step="0.01"
@@ -467,7 +467,7 @@ export default function ProductsPage() {
 
                 <div>
                   <label className="block font-semibold text-slate-300 mb-1">
-                    Selling Price ($) *
+                    Selling Price (PKR) *
                   </label>
                   <input
                     type="number"

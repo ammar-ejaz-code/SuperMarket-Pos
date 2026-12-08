@@ -325,7 +325,7 @@ export default function ReturnsPage() {
                       {REFUND_METHOD_LABELS[ret.refundMethod]}
                     </span>
                     <div className="text-right">
-                      <div className="font-black text-white font-mono text-sm tabular-nums">-${(Number(ret.totalRefund) || 0).toFixed(2)}</div>
+                      <div className="font-black text-white font-mono text-sm tabular-nums">-Rs. {(Number(ret.totalRefund) || 0).toFixed(2)}</div>
                       <div className="text-[10px] text-slate-500 tabular-nums">{ret.items?.length || 0} items</div>
                     </div>
                     <div className="flex items-center gap-1">
@@ -363,21 +363,21 @@ export default function ReturnsPage() {
                                 <div className="font-mono text-[10px] text-slate-500 tabular-nums">{item.barcode}</div>
                               </td>
                               <td className="py-2 text-center font-mono tabular-nums">{qty}</td>
-                              <td className="py-2 text-center font-mono tabular-nums">${unitPrice.toFixed(2)}</td>
+                              <td className="py-2 text-center font-mono tabular-nums">Rs. {unitPrice.toFixed(2)}</td>
                               <td className="py-2 text-center">
                                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${item.condition === "SELLABLE" ? "text-emerald-300 bg-emerald-950/60 border border-emerald-800" : "text-rose-300 bg-rose-950/60 border border-rose-800"}`}>
                                   {item.condition}
                                 </span>
                               </td>
                               <td className="py-2 text-slate-400 text-pretty">{item.reason || "—"}</td>
-                              <td className="py-2 text-right font-mono font-bold text-white tabular-nums">${subtotal.toFixed(2)}</td>
+                              <td className="py-2 text-right font-mono font-bold text-white tabular-nums">Rs. {subtotal.toFixed(2)}</td>
                             </tr>
                           );
                         })}
                       </tbody>
                     </table>
                     <div className="flex justify-end">
-                      <div className="text-sm font-black text-amber-400 font-mono tabular-nums">Total Refunded: ${(Number(ret.totalRefund) || 0).toFixed(2)}</div>
+                      <div className="text-sm font-black text-amber-400 font-mono tabular-nums">Total Refunded: Rs. {(Number(ret.totalRefund) || 0).toFixed(2)}</div>
                     </div>
                   </div>
                 )}
@@ -442,7 +442,7 @@ export default function ReturnsPage() {
                           className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left transition-colors flex items-center gap-2 text-[11px]"
                         >
                           <span className="font-mono font-bold text-amber-300 tabular-nums">{ord.orderNumber}</span>
-                          <span className="text-slate-400 tabular-nums">· ${(Number(ord.totalAmount) || 0).toFixed(2)}</span>
+                          <span className="text-slate-400 tabular-nums">· Rs. {(Number(ord.totalAmount) || 0).toFixed(2)}</span>
                           <span className="text-slate-500 truncate max-w-[90px]">({ord.customerName})</span>
                         </button>
                       ))}
@@ -455,7 +455,7 @@ export default function ReturnsPage() {
                     <div className="flex items-center gap-2">
                       <CheckCircle className="size-4 text-emerald-400" />
                       <span>
-                        Found: <strong className="font-mono text-white tabular-nums">{foundOrder.orderNumber}</strong> · ${(Number(foundOrder.totalAmount) || 0).toFixed(2)} · {foundOrder.items.length} items · {foundOrder.customerName}
+                        Found: <strong className="font-mono text-white tabular-nums">{foundOrder.orderNumber}</strong> · Rs. {(Number(foundOrder.totalAmount) || 0).toFixed(2)} · {foundOrder.items.length} items · {foundOrder.customerName}
                       </span>
                     </div>
                     <button
@@ -489,7 +489,7 @@ export default function ReturnsPage() {
                               value={item.quantity} onChange={(e) => updateReturnItem(idx, "quantity", Math.max(1, parseInt(e.target.value) || 1))}
                               className="w-full px-2 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs font-mono text-white focus:outline-none focus:border-emerald-500 tabular-nums" />
                           </div>
-                          <div className="col-span-2 text-center font-mono text-slate-300 text-[11px] tabular-nums">${item.price.toFixed(2)}</div>
+                          <div className="col-span-2 text-center font-mono text-slate-300 text-[11px] tabular-nums">Rs. {item.price.toFixed(2)}</div>
                           <div className="col-span-2">
                             <select value={item.condition} onChange={(e) => updateReturnItem(idx, "condition", e.target.value)}
                               className="w-full px-2 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-[11px] text-white focus:outline-none focus:border-emerald-500">
@@ -548,7 +548,7 @@ export default function ReturnsPage() {
                         <Package className="size-3.5 inline mr-1" />
                         {returnItems.length} items · SELLABLE will be restocked automatically
                       </span>
-                      <span className="font-black text-amber-400 font-mono tabular-nums">-${refundTotal.toFixed(2)}</span>
+                      <span className="font-black text-amber-400 font-mono tabular-nums">-Rs. {refundTotal.toFixed(2)}</span>
                     </div>
                   )}
 
@@ -556,7 +556,7 @@ export default function ReturnsPage() {
                     <button type="button" onClick={() => setShowModal(false)} className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">Cancel</button>
                     <button type="submit" disabled={isSaving || returnItems.length === 0}
                       className="px-5 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl transition-all shadow-md shadow-amber-500/20 disabled:opacity-50 tabular-nums">
-                      {isSaving ? "Processing..." : `Process Return & Refund $${refundTotal.toFixed(2)}`}
+                      {isSaving ? "Processing..." : `Process Return & Refund Rs. ${refundTotal.toFixed(2)}`}
                     </button>
                   </div>
                 </form>

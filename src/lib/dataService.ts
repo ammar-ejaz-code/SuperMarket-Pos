@@ -659,7 +659,7 @@ async function initMemoryUsers() {
       userRole: "CASHIER",
       entityId: "CS-20261015-001",
       entityType: "CashShift",
-      details: "Cash drawer shift opened with starting float $200.00.",
+      details: "Cash drawer shift opened with starting float Rs. 200.00.",
       severity: "INFO",
       ipAddress: "127.0.0.1",
       createdAt: todayMorning.toISOString(),
@@ -673,7 +673,7 @@ async function initMemoryUsers() {
       userRole: "CASHIER",
       entityId: "EXP-20261015-002",
       entityType: "Expense",
-      details: "Created petty cash expense $45.00 for cleaning supplies (Deducted from active drawer).",
+      details: "Created petty cash expense Rs. 45.00 for cleaning supplies (Deducted from active drawer).",
       severity: "WARNING",
       ipAddress: "127.0.0.1",
       createdAt: new Date(Date.now() - 1800000).toISOString(),
@@ -2053,7 +2053,7 @@ export async function createReturn(data: {
         userRole: "CASHIER",
         entityId: returnNumber,
         entityType: "Return",
-        details: `Processed return ${returnNumber} for invoice ${data.orderNumber} ($${totalRefund.toFixed(2)} refunded via ${data.refundMethod})`,
+        details: `Processed return ${returnNumber} for invoice ${data.orderNumber} (Rs. ${totalRefund.toFixed(2)} refunded via ${data.refundMethod})`,
         severity: "WARNING",
       }).catch(() => {});
 
@@ -2136,7 +2136,7 @@ export async function createReturn(data: {
     userRole: "CASHIER",
     entityId: returnNumber,
     entityType: "Return",
-    details: `Processed return ${returnNumber} for invoice ${data.orderNumber} ($${totalRefund.toFixed(2)} refunded via ${data.refundMethod})`,
+    details: `Processed return ${returnNumber} for invoice ${data.orderNumber} (Rs. ${totalRefund.toFixed(2)} refunded via ${data.refundMethod})`,
     severity: "WARNING",
   }).catch(() => {});
 
@@ -2231,7 +2231,7 @@ export async function createOrder(orderData: Omit<IOrder, "_id" | "orderNumber" 
         userRole: "CASHIER",
         entityId: orderNumber,
         entityType: "Order",
-        details: `Completed sale ${orderNumber} for $${ordObj.totalAmount.toFixed(2)} (${ordObj.paymentMethod})`,
+        details: `Completed sale ${orderNumber} for Rs. ${ordObj.totalAmount.toFixed(2)} (${ordObj.paymentMethod})`,
         severity: "INFO",
       }).catch(() => {});
 
@@ -2292,7 +2292,7 @@ export async function createOrder(orderData: Omit<IOrder, "_id" | "orderNumber" 
     userRole: "CASHIER",
     entityId: orderNumber,
     entityType: "Order",
-    details: `Completed sale ${orderNumber} for $${newOrder.totalAmount.toFixed(2)} (${newOrder.paymentMethod})`,
+    details: `Completed sale ${orderNumber} for Rs. ${newOrder.totalAmount.toFixed(2)} (${newOrder.paymentMethod})`,
     severity: "INFO",
   }).catch(() => {});
 
@@ -2719,7 +2719,7 @@ export async function openCashShift(data: {
         userRole: "CASHIER",
         entityId: shiftNumber,
         entityType: "CashShift",
-        details: `Opened cash shift ${shiftNumber} with $${data.startingFloat.toFixed(2)} float`,
+        details: `Opened cash shift ${shiftNumber} with Rs. ${data.startingFloat.toFixed(2)} float`,
         severity: "INFO",
       });
 
@@ -2772,7 +2772,7 @@ export async function openCashShift(data: {
     userRole: "CASHIER",
     entityId: shiftNumber,
     entityType: "CashShift",
-    details: `Opened cash shift ${shiftNumber} with $${data.startingFloat.toFixed(2)} float`,
+    details: `Opened cash shift ${shiftNumber} with Rs. ${data.startingFloat.toFixed(2)} float`,
     severity: "INFO",
   });
 
@@ -2903,7 +2903,7 @@ export async function closeCashShift(
           shiftId: shift.shiftNumber,
           type: "CLOSING",
           amount: data.actualCash,
-          reason: `Shift closed. Actual: $${data.actualCash.toFixed(2)}, Diff: ${difference >= 0 ? "+" : ""}$${difference.toFixed(2)}`,
+          reason: `Shift closed. Actual: Rs. ${data.actualCash.toFixed(2)}, Diff: ${difference >= 0 ? "+" : "-"}Rs. ${Math.abs(difference).toFixed(2)}`,
           performedBy: data.performedBy,
           createdAt: endTime,
         };
@@ -2921,7 +2921,7 @@ export async function closeCashShift(
           userRole: "CASHIER",
           entityId: shift.shiftNumber,
           entityType: "CashShift",
-          details: `Closed shift ${shift.shiftNumber}. Expected: $${shift.expectedCash.toFixed(2)}, Actual: $${data.actualCash.toFixed(2)}, Variance: $${difference.toFixed(2)}`,
+          details: `Closed shift ${shift.shiftNumber}. Expected: Rs. ${shift.expectedCash.toFixed(2)}, Actual: Rs. ${data.actualCash.toFixed(2)}, Variance: ${difference >= 0 ? "" : "-"}Rs. ${Math.abs(difference).toFixed(2)}`,
           severity: Math.abs(difference) > 5 ? "WARNING" : "INFO",
         });
 
@@ -2977,7 +2977,7 @@ export async function closeCashShift(
       shiftId: memShift.shiftNumber,
       type: "CLOSING",
       amount: data.actualCash,
-      reason: `Shift closed. Actual: $${data.actualCash.toFixed(2)}, Diff: ${difference >= 0 ? "+" : ""}$${difference.toFixed(2)}`,
+      reason: `Shift closed. Actual: Rs. ${data.actualCash.toFixed(2)}, Diff: ${difference >= 0 ? "+" : "-"}Rs. ${Math.abs(difference).toFixed(2)}`,
       performedBy: data.performedBy,
       createdAt: endTime,
     };
@@ -2991,7 +2991,7 @@ export async function closeCashShift(
       userRole: "CASHIER",
       entityId: memShift.shiftNumber,
       entityType: "CashShift",
-      details: `Closed shift ${memShift.shiftNumber}. Expected: $${memShift.expectedCash.toFixed(2)}, Actual: $${data.actualCash.toFixed(2)}, Variance: $${difference.toFixed(2)}`,
+      details: `Closed shift ${memShift.shiftNumber}. Expected: Rs. ${memShift.expectedCash.toFixed(2)}, Actual: Rs. ${data.actualCash.toFixed(2)}, Variance: ${difference >= 0 ? "" : "-"}Rs. ${Math.abs(difference).toFixed(2)}`,
       severity: Math.abs(difference) > 5 ? "WARNING" : "INFO",
     });
 
@@ -3098,7 +3098,7 @@ export async function createExpense(
         userRole: "ADMIN",
         entityId: expenseNumber,
         entityType: "Expense",
-        details: `Recorded expense ${expenseNumber} ($${data.amount.toFixed(2)} - ${data.category}): ${data.description}`,
+        details: `Recorded expense ${expenseNumber} (Rs. ${data.amount.toFixed(2)} - ${data.category}): ${data.description}`,
         severity: data.paidFromCashDrawer ? "WARNING" : "INFO",
       });
 
@@ -3140,7 +3140,7 @@ export async function createExpense(
     userRole: "ADMIN",
     entityId: expenseNumber,
     entityType: "Expense",
-    details: `Recorded expense ${expenseNumber} ($${data.amount.toFixed(2)} - ${data.category}): ${data.description}`,
+    details: `Recorded expense ${expenseNumber} (Rs. ${data.amount.toFixed(2)} - ${data.category}): ${data.description}`,
     severity: data.paidFromCashDrawer ? "WARNING" : "INFO",
   });
 

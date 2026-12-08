@@ -233,7 +233,7 @@ export default function ExpensesPage() {
             Month Expenses (Total)
           </span>
           <span className="text-2xl font-black text-white">
-            ${monthTotal.toFixed(2)}
+            Rs. {monthTotal.toFixed(2)}
           </span>
           <span className="block text-[10px] text-slate-400 mt-1">Calendar month operating spend</span>
           <div className="absolute right-3 top-3 w-8 h-8 rounded-xl bg-slate-800 text-amber-400 flex items-center justify-center">
@@ -246,7 +246,7 @@ export default function ExpensesPage() {
             Today's Outflows
           </span>
           <span className="text-2xl font-black text-amber-400">
-            ${todayTotal.toFixed(2)}
+            Rs. {todayTotal.toFixed(2)}
           </span>
           <span className="block text-[10px] text-slate-400 mt-1">Recorded today</span>
           <div className="absolute right-3 top-3 w-8 h-8 rounded-xl bg-slate-800 text-amber-400 flex items-center justify-center">
@@ -259,7 +259,7 @@ export default function ExpensesPage() {
             Drawer Petty Cash Paid
           </span>
           <span className="text-2xl font-black text-rose-400">
-            ${drawerTotal.toFixed(2)}
+            Rs. {drawerTotal.toFixed(2)}
           </span>
           <span className="block text-[10px] text-slate-400 mt-1">Deducted from cashier drawer</span>
           <div className="absolute right-3 top-3 w-8 h-8 rounded-xl bg-slate-800 text-rose-400 flex items-center justify-center">
@@ -403,7 +403,7 @@ export default function ExpensesPage() {
                     {/* Amount */}
                     <td className="py-3 px-4 text-right">
                       <span className="font-mono font-black text-sm text-white">
-                        ${item.amount.toFixed(2)}
+                        Rs. {item.amount.toFixed(2)}
                       </span>
                     </td>
 
@@ -512,9 +512,9 @@ export default function ExpensesPage() {
               {/* Amount & Payment Method */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-300 mb-1.5">Amount ($) *</label>
+                  <label className="block text-xs font-bold text-slate-300 mb-1.5">Amount (PKR) *</label>
                   <div className="relative">
-                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 font-bold">$</span>
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-bold text-xs">Rs.</span>
                     <input
                       type="number"
                       step="0.01"
@@ -522,7 +522,7 @@ export default function ExpensesPage() {
                       value={formAmount}
                       onChange={(e) => setFormAmount(e.target.value)}
                       required
-                      className="w-full pl-8 pr-4 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono font-bold text-sm focus:border-amber-500 focus:outline-none"
+                      className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono font-bold text-sm focus:border-amber-500 focus:outline-none"
                       placeholder="120.00"
                     />
                   </div>

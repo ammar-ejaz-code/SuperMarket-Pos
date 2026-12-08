@@ -360,7 +360,7 @@ export default function CashDrawerPage() {
                 Opening Float
               </span>
               <span className="text-xl font-black text-white">
-                ${activeShift.startingFloat.toFixed(2)}
+                Rs. {activeShift.startingFloat.toFixed(2)}
               </span>
               <span className="block text-[10px] text-slate-400 mt-1">Starting cash float</span>
             </div>
@@ -371,7 +371,7 @@ export default function CashDrawerPage() {
                 + Cash Sales
               </span>
               <span className="text-xl font-black text-emerald-400">
-                +${activeShift.totalCashSales.toFixed(2)}
+                +Rs. {activeShift.totalCashSales.toFixed(2)}
               </span>
               <span className="block text-[10px] text-slate-400 mt-1">Inflow from POS sales</span>
             </div>
@@ -382,7 +382,7 @@ export default function CashDrawerPage() {
                 - Cash Refunds
               </span>
               <span className="text-xl font-black text-rose-400">
-                -${activeShift.totalCashRefunds.toFixed(2)}
+                -Rs. {activeShift.totalCashRefunds.toFixed(2)}
               </span>
               <span className="block text-[10px] text-slate-400 mt-1">Returns paid out</span>
             </div>
@@ -393,7 +393,7 @@ export default function CashDrawerPage() {
                 + Pay-Ins
               </span>
               <span className="text-xl font-black text-blue-400">
-                +${activeShift.totalCashIn.toFixed(2)}
+                +Rs. {activeShift.totalCashIn.toFixed(2)}
               </span>
               <span className="block text-[10px] text-slate-400 mt-1">Change replenishments</span>
             </div>
@@ -404,7 +404,7 @@ export default function CashDrawerPage() {
                 - Pay-Outs
               </span>
               <span className="text-xl font-black text-amber-400">
-                -${activeShift.totalCashOut.toFixed(2)}
+                -Rs. {activeShift.totalCashOut.toFixed(2)}
               </span>
               <span className="block text-[10px] text-slate-400 mt-1">Safe drops & petty cash</span>
             </div>
@@ -415,7 +415,7 @@ export default function CashDrawerPage() {
                 Expected In Drawer
               </span>
               <span className="text-2xl font-black text-emerald-300">
-                ${activeShift.expectedCash.toFixed(2)}
+                Rs. {activeShift.expectedCash.toFixed(2)}
               </span>
               <span className="block text-[10px] text-emerald-400/70 mt-1 font-semibold">
                 Live calculated balance
@@ -497,7 +497,7 @@ export default function CashDrawerPage() {
 
                       <div className="text-right">
                         <span className={`font-mono font-black text-sm ${isPositive ? "text-emerald-400" : "text-rose-400"}`}>
-                          {isPositive ? "+" : "-"}${tx.amount.toFixed(2)}
+                          {isPositive ? "+" : "-"}Rs. {tx.amount.toFixed(2)}
                         </span>
                       </div>
                     </div>
@@ -557,7 +557,7 @@ export default function CashDrawerPage() {
                       <div className="text-[11px] text-slate-400 flex items-center justify-between">
                         <span>{shift.cashierName}</span>
                         <span className="font-mono text-white font-bold">
-                          Actual: ${shift.actualCash?.toFixed(2)}
+                          Actual: Rs. {shift.actualCash?.toFixed(2)}
                         </span>
                       </div>
 
@@ -617,10 +617,10 @@ export default function CashDrawerPage() {
             <form onSubmit={handleOpenShift} className="space-y-4">
               <div>
                 <label className="block text-xs font-bold text-slate-300 mb-1.5">
-                  Total Starting Cash Float ($)
+                  Total Starting Cash Float (PKR)
                 </label>
                 <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 font-bold">$</span>
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-bold text-xs">Rs.</span>
                   <input
                     type="number"
                     step="0.01"
@@ -628,7 +628,7 @@ export default function CashDrawerPage() {
                     value={openFloat}
                     onChange={(e) => setOpenFloat(e.target.value)}
                     required
-                    className="w-full pl-8 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono font-bold text-base focus:border-emerald-500 focus:outline-none"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono font-bold text-base focus:border-emerald-500 focus:outline-none"
                     placeholder="200.00"
                   />
                 </div>
@@ -642,19 +642,19 @@ export default function CashDrawerPage() {
                     Bill & Coin Breakdown (Optional)
                   </span>
                   <span className="font-mono text-emerald-400 font-bold">
-                    Count: ${calculateDenomTotal(openDenoms).toFixed(2)}
+                    Count: Rs. {calculateDenomTotal(openDenoms).toFixed(2)}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 text-xs">
                   {[
-                    { label: "$100 Bills", key: "hundreds" as const },
-                    { label: "$50 Bills", key: "fifties" as const },
-                    { label: "$20 Bills", key: "twenties" as const },
-                    { label: "$10 Bills", key: "tens" as const },
-                    { label: "$5 Bills", key: "fives" as const },
-                    { label: "$1 Bills", key: "ones" as const },
-                    { label: "Coins ($)", key: "coins" as const, step: 0.25 },
+                    { label: "Rs. 100 Notes", key: "hundreds" as const },
+                    { label: "Rs. 50 Notes", key: "fifties" as const },
+                    { label: "Rs. 20 Notes", key: "twenties" as const },
+                    { label: "Rs. 10 Notes", key: "tens" as const },
+                    { label: "Rs. 5 Notes/Coins", key: "fives" as const },
+                    { label: "Rs. 1 Coins", key: "ones" as const },
+                    { label: "Coins (Rs.)", key: "coins" as const, step: 1 },
                   ].map((denom) => (
                     <div key={denom.key} className="p-2 rounded-xl bg-slate-900 border border-slate-800">
                       <span className="block text-[10px] text-slate-400 mb-1">{denom.label}</span>
@@ -730,9 +730,9 @@ export default function CashDrawerPage() {
 
             <form onSubmit={handleRecordTransaction} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-300 mb-1.5">Amount ($)</label>
+                <label className="block text-xs font-bold text-slate-300 mb-1.5">Amount (PKR)</label>
                 <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 font-bold">$</span>
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-bold text-xs">Rs.</span>
                   <input
                     type="number"
                     step="0.01"
@@ -740,7 +740,7 @@ export default function CashDrawerPage() {
                     value={txAmount}
                     onChange={(e) => setTxAmount(e.target.value)}
                     required
-                    className="w-full pl-8 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono font-bold text-base focus:border-emerald-500 focus:outline-none"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono font-bold text-base focus:border-emerald-500 focus:outline-none"
                     placeholder="50.00"
                   />
                 </div>
@@ -756,7 +756,7 @@ export default function CashDrawerPage() {
                   className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-xs focus:border-emerald-500 focus:outline-none"
                   placeholder={
                     showTxModal === "CASH_IN"
-                      ? "e.g., $1 and $5 coin roll replenishment"
+                      ? "e.g., Rs. 10 and Rs. 50 change replenishment"
                       : "e.g., Midday safe drop / Store janitorial supplies"
                   }
                 />
@@ -835,14 +835,14 @@ export default function CashDrawerPage() {
               <div className="flex items-center justify-between text-xs">
                 <span className="text-slate-400 font-semibold">Expected Cash Balance:</span>
                 <span className="font-mono font-bold text-white text-sm">
-                  ${activeShift.expectedCash.toFixed(2)}
+                  Rs. {activeShift.expectedCash.toFixed(2)}
                 </span>
               </div>
 
               <div className="flex items-center justify-between text-xs">
                 <span className="text-slate-400 font-semibold">Counted Actual Cash:</span>
                 <span className="font-mono font-bold text-emerald-400 text-sm">
-                  ${parseFloat(closeActualCash || "0").toFixed(2)}
+                  Rs. {parseFloat(closeActualCash || "0").toFixed(2)}
                 </span>
               </div>
 
@@ -857,7 +857,7 @@ export default function CashDrawerPage() {
                       : "bg-rose-500/10 text-rose-400 border border-rose-500/30"
                   }`}
                 >
-                  {currentVariance === 0 ? "Exact Match ($0.00)" : currentVariance > 0 ? `+$${currentVariance.toFixed(2)} OVER` : `-$${Math.abs(currentVariance).toFixed(2)} SHORT`}
+                  {currentVariance === 0 ? "Exact Match (Rs. 0.00)" : currentVariance > 0 ? `+Rs. ${currentVariance.toFixed(2)} OVER` : `-Rs. ${Math.abs(currentVariance).toFixed(2)} SHORT`}
                 </span>
               </div>
             </div>
@@ -865,7 +865,7 @@ export default function CashDrawerPage() {
             <form onSubmit={handleCloseShift} className="space-y-4">
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-xs font-bold text-slate-300">Total Counted Cash ($)</label>
+                  <label className="text-xs font-bold text-slate-300">Total Counted Cash (PKR)</label>
                   <button
                     type="button"
                     onClick={() => setUseDenomCounter(!useDenomCounter)}
@@ -876,7 +876,7 @@ export default function CashDrawerPage() {
                 </div>
 
                 <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 font-bold">$</span>
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-bold text-xs">Rs.</span>
                   <input
                     type="number"
                     step="0.01"
@@ -884,7 +884,7 @@ export default function CashDrawerPage() {
                     value={closeActualCash}
                     onChange={(e) => setCloseActualCash(e.target.value)}
                     required
-                    className="w-full pl-8 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono font-bold text-base focus:border-rose-500 focus:outline-none"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono font-bold text-base focus:border-rose-500 focus:outline-none"
                     placeholder="320.40"
                   />
                 </div>
@@ -896,13 +896,13 @@ export default function CashDrawerPage() {
                   <span className="block text-xs font-bold text-slate-300">Count by Denomination:</span>
                   <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 text-xs">
                     {[
-                      { label: "$100 Bills", key: "hundreds" as const },
-                      { label: "$50 Bills", key: "fifties" as const },
-                      { label: "$20 Bills", key: "twenties" as const },
-                      { label: "$10 Bills", key: "tens" as const },
-                      { label: "$5 Bills", key: "fives" as const },
-                      { label: "$1 Bills", key: "ones" as const },
-                      { label: "Coins ($)", key: "coins" as const, step: 0.25 },
+                      { label: "Rs. 100 Notes", key: "hundreds" as const },
+                      { label: "Rs. 50 Notes", key: "fifties" as const },
+                      { label: "Rs. 20 Notes", key: "twenties" as const },
+                      { label: "Rs. 10 Notes", key: "tens" as const },
+                      { label: "Rs. 5 Notes/Coins", key: "fives" as const },
+                      { label: "Rs. 1 Coins", key: "ones" as const },
+                      { label: "Coins (Rs.)", key: "coins" as const, step: 1 },
                     ].map((denom) => (
                       <div key={denom.key} className="p-2 rounded-xl bg-slate-900 border border-slate-800">
                         <span className="block text-[10px] text-slate-400 mb-1">{denom.label}</span>
@@ -1005,39 +1005,39 @@ export default function CashDrawerPage() {
                   <div className="text-[11px] space-y-1.5 border-b border-dashed border-slate-300 pb-2">
                     <div className="flex justify-between">
                       <span>Starting Float:</span>
-                      <span>${s.startingFloat.toFixed(2)}</span>
+                      <span>Rs. {s.startingFloat.toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between font-bold text-emerald-700">
                       <span>Total Cash Sales:</span>
-                      <span>+${s.totalCashSales.toFixed(2)}</span>
+                      <span>+Rs. {s.totalCashSales.toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between text-rose-700">
                       <span>Total Cash Refunds:</span>
-                      <span>-${s.totalCashRefunds.toFixed(2)}</span>
+                      <span>-Rs. {s.totalCashRefunds.toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between">
                       <span>Total Cash-In:</span>
-                      <span>+${s.totalCashIn.toFixed(2)}</span>
+                      <span>+Rs. {s.totalCashIn.toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between">
                       <span>Total Cash-Out:</span>
-                      <span>-${s.totalCashOut.toFixed(2)}</span>
+                      <span>-Rs. {s.totalCashOut.toFixed(2)}</span>
                     </div>
                   </div>
 
                   <div className="text-xs space-y-1 border-b border-dashed border-slate-400 pb-2">
                     <div className="flex justify-between font-bold">
                       <span>Expected Cash:</span>
-                      <span>${s.expectedCash.toFixed(2)}</span>
+                      <span>Rs. {s.expectedCash.toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between font-black text-sm">
                       <span>Actual Counted:</span>
-                      <span>${(s.actualCash ?? s.expectedCash).toFixed(2)}</span>
+                      <span>Rs. {(s.actualCash ?? s.expectedCash).toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between font-bold pt-1">
                       <span>Variance:</span>
                       <span className={(s.difference || 0) < 0 ? "text-rose-700 font-black" : "text-emerald-700 font-black"}>
-                        {(s.difference || 0) >= 0 ? "+" : ""}${(s.difference || 0).toFixed(2)}
+                        {(s.difference || 0) >= 0 ? "+" : "-"}Rs. {Math.abs(s.difference || 0).toFixed(2)}
                       </span>
                     </div>
                   </div>

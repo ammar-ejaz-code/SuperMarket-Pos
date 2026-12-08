@@ -403,7 +403,7 @@ export default function PosTerminalPage() {
 
                       <div className="mt-3 flex items-baseline justify-between pt-2 border-t border-slate-800">
                         <span className="text-sm font-black text-white">
-                          ${product.sellingPrice.toFixed(2)}
+                          Rs. {product.sellingPrice.toFixed(2)}
                         </span>
                         <span className="text-[10px] text-slate-400 font-mono">
                           /{product.unit}
@@ -539,17 +539,17 @@ export default function PosTerminalPage() {
                         {item.product.name}
                       </div>
                       <div className="text-[10px] font-mono text-slate-400">
-                        {item.product.barcode} · ${item.product.sellingPrice.toFixed(2)}/
+                        {item.product.barcode} · Rs. {item.product.sellingPrice.toFixed(2)}/
                         {item.product.unit}
                       </div>
                     </div>
                     <div className="text-right">
                       <div className="font-black text-emerald-400 text-sm">
-                        ${item.lineTotal.toFixed(2)}
+                        Rs. {item.lineTotal.toFixed(2)}
                       </div>
                       {item.lineTax > 0 && (
                         <div className="text-[9px] text-slate-400 font-mono">
-                          incl. ${item.lineTax.toFixed(2)} tax
+                          incl. Rs. {item.lineTax.toFixed(2)} tax
                         </div>
                       )}
                     </div>
@@ -611,7 +611,7 @@ export default function PosTerminalPage() {
           <div className="p-4 bg-slate-900/90 border-t border-slate-800 space-y-2 text-xs">
             <div className="flex justify-between text-slate-400">
               <span>Subtotal</span>
-              <span className="font-mono text-slate-200">${subtotal.toFixed(2)}</span>
+              <span className="font-mono text-slate-200">Rs. {subtotal.toFixed(2)}</span>
             </div>
 
             <div className="flex justify-between items-center text-slate-400">
@@ -632,13 +632,13 @@ export default function PosTerminalPage() {
             {discountTotal > 0 && (
               <div className="flex justify-between text-emerald-400">
                 <span>Discount Savings</span>
-                <span className="font-mono">-${discountTotal.toFixed(2)}</span>
+                <span className="font-mono">-Rs. {discountTotal.toFixed(2)}</span>
               </div>
             )}
 
             <div className="flex justify-between text-slate-400">
               <span>Tax / GST</span>
-              <span className="font-mono text-slate-200">${taxTotal.toFixed(2)}</span>
+              <span className="font-mono text-slate-200">Rs. {taxTotal.toFixed(2)}</span>
             </div>
 
             <div className="pt-2 border-t border-slate-800 flex justify-between items-baseline">
@@ -647,7 +647,7 @@ export default function PosTerminalPage() {
                 <span className="block text-[10px] text-slate-500">Includes all taxes</span>
               </div>
               <span className="text-2xl font-black text-emerald-400 font-mono tracking-tight">
-                ${totalAmount.toFixed(2)}
+                Rs. {totalAmount.toFixed(2)}
               </span>
             </div>
 
@@ -662,7 +662,7 @@ export default function PosTerminalPage() {
               className="w-full mt-2 py-3.5 bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black rounded-xl text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 active:scale-[0.99] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
             >
               <CreditCard className="w-5 h-5 text-slate-950" />
-              <span>PAY ${totalAmount.toFixed(2)} [F2]</span>
+              <span>PAY Rs. {totalAmount.toFixed(2)} [F2]</span>
             </button>
           </div>
         </div>
@@ -691,7 +691,7 @@ export default function PosTerminalPage() {
                   Amount Due
                 </span>
                 <div className="text-3xl font-black text-emerald-400 font-mono mt-0.5">
-                  ${totalAmount.toFixed(2)}
+                  Rs. {totalAmount.toFixed(2)}
                 </div>
               </div>
 
@@ -740,7 +740,7 @@ export default function PosTerminalPage() {
                 <div className="space-y-3 pt-1">
                   <div>
                     <label className="block text-[11px] font-semibold text-slate-300 mb-1">
-                      Cash Received ($)
+                      Cash Received (PKR)
                     </label>
                     <input
                       type="number"
@@ -753,20 +753,20 @@ export default function PosTerminalPage() {
                   </div>
 
                   <div className="flex flex-wrap gap-1.5">
-                    {[10, 20, 50, 100].map((amt) => (
+                    {[100, 500, 1000, 5000].map((amt) => (
                       <button
                         key={amt}
                         onClick={() => setCashReceived(amt.toString())}
                         className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-[11px] font-mono font-bold text-slate-200 border border-slate-700"
                       >
-                        ${amt}
+                        Rs. {amt}
                       </button>
                     ))}
                     <button
                       onClick={() => setCashReceived(totalAmount.toString())}
                       className="px-2.5 py-1 bg-emerald-950/60 hover:bg-emerald-900/60 rounded-lg text-[11px] font-mono font-bold text-emerald-300 border border-emerald-800"
                     >
-                      Exact (${totalAmount.toFixed(2)})
+                      Exact (Rs. {totalAmount.toFixed(2)})
                     </button>
                   </div>
 
@@ -776,12 +776,12 @@ export default function PosTerminalPage() {
                         Change To Return
                       </span>
                       <div className="text-xl font-black font-mono text-white">
-                        ${changeDue.toFixed(2)}
+                        Rs. {changeDue.toFixed(2)}
                       </div>
                     </div>
                     {numCash < totalAmount && (
                       <span className="text-rose-400 text-[10px] font-semibold">
-                        Short by ${(totalAmount - numCash).toFixed(2)}
+                        Short by Rs. {(totalAmount - numCash).toFixed(2)}
                       </span>
                     )}
                   </div>
@@ -802,8 +802,8 @@ export default function PosTerminalPage() {
 
       {/* Thermal Receipt Modal */}
       {completedOrder && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-y-auto animate-in fade-in">
-          <div className="relative max-w-md w-full">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-hidden animate-in fade-in print:static print:bg-transparent print:p-0 print:overflow-visible">
+          <div className="relative max-w-md w-full max-h-[calc(100dvh-2rem)] flex flex-col print:max-h-none">
             <ThermalReceipt
               order={completedOrder}
               onClose={() => setCompletedOrder(null)}

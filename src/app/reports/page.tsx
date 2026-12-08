@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import {
   BarChart3,
   TrendingUp,
-  DollarSign,
+  Wallet,
   Package,
   Users,
   Calendar,
@@ -71,44 +71,44 @@ export default function ReportsPage() {
 
     if (activeTab === "sales" && salesData) {
       csvContent += "Metric,Value\n";
-      csvContent += `Gross Revenue,$${salesData.summary.totalRevenue.toFixed(2)}\n`;
-      csvContent += `Net Sales,$${salesData.summary.netSales.toFixed(2)}\n`;
+      csvContent += `Gross Revenue,Rs. ${salesData.summary.totalRevenue.toFixed(2)}\n`;
+      csvContent += `Net Sales,Rs. ${salesData.summary.netSales.toFixed(2)}\n`;
       csvContent += `Total Orders,${salesData.summary.totalOrders}\n`;
-      csvContent += `Average Order Value,$${salesData.summary.averageOrderValue.toFixed(2)}\n`;
-      csvContent += `Cash Sales,$${salesData.summary.cashTotal.toFixed(2)}\n`;
-      csvContent += `Card Sales,$${salesData.summary.cardTotal.toFixed(2)}\n`;
-      csvContent += `Discounts Total,$${salesData.summary.discountTotal.toFixed(2)}\n`;
-      csvContent += `Refunds Total,$${salesData.summary.refundTotal.toFixed(2)}\n\n`;
+      csvContent += `Average Order Value,Rs. ${salesData.summary.averageOrderValue.toFixed(2)}\n`;
+      csvContent += `Cash Sales,Rs. ${salesData.summary.cashTotal.toFixed(2)}\n`;
+      csvContent += `Card Sales,Rs. ${salesData.summary.cardTotal.toFixed(2)}\n`;
+      csvContent += `Discounts Total,Rs. ${salesData.summary.discountTotal.toFixed(2)}\n`;
+      csvContent += `Refunds Total,Rs. ${salesData.summary.refundTotal.toFixed(2)}\n\n`;
 
       csvContent += "Top Products,Barcode,Units Sold,Revenue\n";
       salesData.topProducts.forEach((p: any) => {
-        csvContent += `"${p.name}",${p.barcode},${p.quantity},$${p.revenue.toFixed(2)}\n`;
+        csvContent += `"${p.name}",${p.barcode},${p.quantity},Rs. ${p.revenue.toFixed(2)}\n`;
       });
     } else if (activeTab === "profit" && profitData) {
       csvContent += "Metric,Value\n";
-      csvContent += `Gross Sales,$${profitData.summary.grossSales.toFixed(2)}\n`;
-      csvContent += `Cost of Goods Sold (COGS),$${profitData.summary.costOfGoodsSold.toFixed(2)}\n`;
-      csvContent += `Gross Profit,$${profitData.summary.grossProfit.toFixed(2)}\n`;
+      csvContent += `Gross Sales,Rs. ${profitData.summary.grossSales.toFixed(2)}\n`;
+      csvContent += `Cost of Goods Sold (COGS),Rs. ${profitData.summary.costOfGoodsSold.toFixed(2)}\n`;
+      csvContent += `Gross Profit,Rs. ${profitData.summary.grossProfit.toFixed(2)}\n`;
       csvContent += `Gross Margin %,${profitData.summary.grossMarginPercentage.toFixed(2)}%\n`;
-      csvContent += `Operating Expenses,$${profitData.summary.totalExpenses.toFixed(2)}\n`;
-      csvContent += `Net Bottom-line Profit,$${profitData.summary.netProfit.toFixed(2)}\n`;
+      csvContent += `Operating Expenses,Rs. ${profitData.summary.totalExpenses.toFixed(2)}\n`;
+      csvContent += `Net Bottom-line Profit,Rs. ${profitData.summary.netProfit.toFixed(2)}\n`;
       csvContent += `Net Margin %,${profitData.summary.netMarginPercentage.toFixed(2)}%\n`;
     } else if (activeTab === "inventory" && inventoryData) {
       csvContent += "Metric,Value\n";
       csvContent += `Total SKUs,${inventoryData.totalSKUs}\n`;
       csvContent += `Total Units in Stock,${inventoryData.totalStockUnits}\n`;
-      csvContent += `Valuation at Cost,$${inventoryData.totalCostValuation.toFixed(2)}\n`;
-      csvContent += `Valuation at Retail,$${inventoryData.totalRetailValuation.toFixed(2)}\n`;
-      csvContent += `Potential Profit,$${inventoryData.potentialGrossProfit.toFixed(2)}\n\n`;
+      csvContent += `Valuation at Cost,Rs. ${inventoryData.totalCostValuation.toFixed(2)}\n`;
+      csvContent += `Valuation at Retail,Rs. ${inventoryData.totalRetailValuation.toFixed(2)}\n`;
+      csvContent += `Potential Profit,Rs. ${inventoryData.potentialGrossProfit.toFixed(2)}\n\n`;
 
       csvContent += "Category,Item Count,Cost Value,Retail Value\n";
       inventoryData.categoryBreakdown.forEach((c: any) => {
-        csvContent += `"${c.name}",${c.count},$${c.totalCost.toFixed(2)},$${c.totalRetail.toFixed(2)}\n`;
+        csvContent += `"${c.name}",${c.count},Rs. ${c.totalCost.toFixed(2)},Rs. ${c.totalRetail.toFixed(2)}\n`;
       });
     } else if (activeTab === "cashiers" && cashierData) {
       csvContent += "Cashier,Orders,Total Revenue,Avg Ticket,Shifts,Variance\n";
       cashierData.forEach((c: any) => {
-        csvContent += `"${c.cashierName}",${c.totalOrders},$${c.totalRevenue.toFixed(2)},$${c.averageTicket.toFixed(2)},${c.totalShifts},$${c.totalVariance.toFixed(2)}\n`;
+        csvContent += `"${c.cashierName}",${c.totalOrders},Rs. ${c.totalRevenue.toFixed(2)},Rs. ${c.averageTicket.toFixed(2)},${c.totalShifts},Rs. ${c.totalVariance.toFixed(2)}\n`;
       });
     }
 
@@ -178,7 +178,7 @@ export default function ReportsPage() {
         <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0">
           {[
             { id: "sales", label: "Sales & Revenue", icon: TrendingUp },
-            { id: "profit", label: "Profit & Margins (COGS)", icon: DollarSign },
+            { id: "profit", label: "Profit & Margins (COGS)", icon: Wallet },
             { id: "inventory", label: "Inventory Valuation", icon: Package },
             { id: "cashiers", label: "Cashier Performance", icon: Users },
           ].map((tab) => {
@@ -240,7 +240,7 @@ export default function ReportsPage() {
                 Gross Revenue
               </span>
               <span className="text-2xl font-black text-white">
-                ${salesData.summary.totalRevenue.toFixed(2)}
+                Rs. {salesData.summary.totalRevenue.toFixed(2)}
               </span>
               <span className="block text-[10px] text-emerald-400 mt-1 font-semibold">
                 {salesData.summary.totalOrders} total completed orders
@@ -252,10 +252,10 @@ export default function ReportsPage() {
                 Net Sales (After Refunds)
               </span>
               <span className="text-2xl font-black text-emerald-400">
-                ${salesData.summary.netSales.toFixed(2)}
+                Rs. {salesData.summary.netSales.toFixed(2)}
               </span>
               <span className="block text-[10px] text-slate-400 mt-1">
-                -${salesData.summary.refundTotal.toFixed(2)} refunds deducted
+                -Rs. {salesData.summary.refundTotal.toFixed(2)} refunds deducted
               </span>
             </div>
 
@@ -264,7 +264,7 @@ export default function ReportsPage() {
                 Average Ticket Size (AOV)
               </span>
               <span className="text-2xl font-black text-cyan-400">
-                ${salesData.summary.averageOrderValue.toFixed(2)}
+                Rs. {salesData.summary.averageOrderValue.toFixed(2)}
               </span>
               <span className="block text-[10px] text-slate-400 mt-1">Average per customer basket</span>
             </div>
@@ -274,10 +274,10 @@ export default function ReportsPage() {
                 Tax Collected
               </span>
               <span className="text-2xl font-black text-blue-400">
-                ${salesData.summary.taxTotal.toFixed(2)}
+                Rs. {salesData.summary.taxTotal.toFixed(2)}
               </span>
               <span className="block text-[10px] text-slate-400 mt-1">
-                Discounts: ${salesData.summary.discountTotal.toFixed(2)}
+                Discounts: Rs. {salesData.summary.discountTotal.toFixed(2)}
               </span>
             </div>
           </div>
@@ -315,7 +315,7 @@ export default function ReportsPage() {
                     amount: salesData.summary.splitTotal,
                     color: "bg-indigo-500",
                     textColor: "text-indigo-400",
-                    icon: DollarSign,
+                    icon: Wallet,
                   },
                 ].map((item) => {
                   const percent = salesData.summary.totalRevenue > 0
@@ -330,7 +330,7 @@ export default function ReportsPage() {
                           {item.name}
                         </span>
                         <div className="text-right">
-                          <span className="font-mono font-bold text-white">${item.amount.toFixed(2)}</span>
+                          <span className="font-mono font-bold text-white">Rs. {item.amount.toFixed(2)}</span>
                           <span className="text-[10px] text-slate-400 ml-1.5">({percent}%)</span>
                         </div>
                       </div>
@@ -374,7 +374,7 @@ export default function ReportsPage() {
                         <td className="py-2.5 px-3 font-semibold text-white">{p.name}</td>
                         <td className="py-2.5 px-3 text-center font-mono text-[10px] text-slate-400">{p.barcode}</td>
                         <td className="py-2.5 px-3 text-center font-bold text-cyan-400">{p.quantity} pcs</td>
-                        <td className="py-2.5 px-3 text-right font-mono font-black text-emerald-400">${p.revenue.toFixed(2)}</td>
+                        <td className="py-2.5 px-3 text-right font-mono font-black text-emerald-400">Rs. {p.revenue.toFixed(2)}</td>
                       </tr>
                     ))}
                     {salesData.topProducts.length === 0 && (
@@ -404,7 +404,7 @@ export default function ReportsPage() {
                 Gross Sales Revenue
               </span>
               <span className="text-2xl font-black text-white">
-                ${profitData.summary.grossSales.toFixed(2)}
+                Rs. {profitData.summary.grossSales.toFixed(2)}
               </span>
               <span className="block text-[10px] text-slate-400 mt-1">Total customer invoices</span>
             </div>
@@ -414,7 +414,7 @@ export default function ReportsPage() {
                 - Cost of Goods Sold (COGS)
               </span>
               <span className="text-2xl font-black text-rose-400">
-                -${profitData.summary.costOfGoodsSold.toFixed(2)}
+                -Rs. {profitData.summary.costOfGoodsSold.toFixed(2)}
               </span>
               <span className="block text-[10px] text-slate-400 mt-1">Supplier wholesale cost</span>
             </div>
@@ -424,7 +424,7 @@ export default function ReportsPage() {
                 Gross Profit (Margin: {profitData.summary.grossMarginPercentage.toFixed(1)}%)
               </span>
               <span className="text-2xl font-black text-emerald-400">
-                ${profitData.summary.grossProfit.toFixed(2)}
+                Rs. {profitData.summary.grossProfit.toFixed(2)}
               </span>
               <span className="block text-[10px] text-emerald-400/80 mt-1">Before store expenses</span>
             </div>
@@ -434,7 +434,7 @@ export default function ReportsPage() {
                 Net Bottom-Line Profit
               </span>
               <span className="text-2xl font-black text-cyan-400">
-                ${profitData.summary.netProfit.toFixed(2)}
+                Rs. {profitData.summary.netProfit.toFixed(2)}
               </span>
               <span className="block text-[10px] text-cyan-400/80 mt-1">
                 Net Margin: {profitData.summary.netMarginPercentage.toFixed(1)}%
@@ -455,27 +455,27 @@ export default function ReportsPage() {
               <div className="space-y-3 text-xs">
                 <div className="flex justify-between py-2 border-b border-slate-800">
                   <span className="font-semibold text-white">1. Gross Retail Invoices:</span>
-                  <span className="font-mono font-bold text-white">${profitData.summary.grossSales.toFixed(2)}</span>
+                  <span className="font-mono font-bold text-white">Rs. {profitData.summary.grossSales.toFixed(2)}</span>
                 </div>
 
                 <div className="flex justify-between py-2 border-b border-slate-800 text-rose-400">
                   <span>2. Less: Cost of Goods Sold (Supplier Wholesale):</span>
-                  <span className="font-mono font-bold">-${profitData.summary.costOfGoodsSold.toFixed(2)}</span>
+                  <span className="font-mono font-bold">-Rs. {profitData.summary.costOfGoodsSold.toFixed(2)}</span>
                 </div>
 
                 <div className="flex justify-between py-2 border-b border-slate-800 font-bold text-emerald-400">
                   <span>3. = Gross Trading Profit:</span>
-                  <span className="font-mono">${profitData.summary.grossProfit.toFixed(2)}</span>
+                  <span className="font-mono">Rs. {profitData.summary.grossProfit.toFixed(2)}</span>
                 </div>
 
                 <div className="flex justify-between py-2 border-b border-slate-800 text-amber-400">
                   <span>4. Less: Operating Expenses (Utilities, Rent, Bags):</span>
-                  <span className="font-mono font-bold">-${profitData.summary.totalExpenses.toFixed(2)}</span>
+                  <span className="font-mono font-bold">-Rs. {profitData.summary.totalExpenses.toFixed(2)}</span>
                 </div>
 
                 <div className="flex justify-between py-3 rounded-xl bg-slate-950 px-3 font-black text-sm text-cyan-400 border border-cyan-500/20">
                   <span>5. = NET STORE PROFIT:</span>
-                  <span className="font-mono">${profitData.summary.netProfit.toFixed(2)}</span>
+                  <span className="font-mono">Rs. {profitData.summary.netProfit.toFixed(2)}</span>
                 </div>
               </div>
             </div>
@@ -497,7 +497,7 @@ export default function ReportsPage() {
                     <div key={cat} className="space-y-1">
                       <div className="flex justify-between text-xs">
                         <span className="font-semibold text-slate-300">{cat}</span>
-                        <span className="font-mono text-white font-bold">${numAmt.toFixed(2)} ({pct}%)</span>
+                        <span className="font-mono text-white font-bold">Rs. {numAmt.toFixed(2)} ({pct}%)</span>
                       </div>
                       <div className="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
                         <div className="h-full bg-amber-400 rounded-full" style={{ width: `${pct}%` }} />
@@ -539,7 +539,7 @@ export default function ReportsPage() {
                 Stock Value at Cost
               </span>
               <span className="text-2xl font-black text-amber-400">
-                ${inventoryData.totalCostValuation.toFixed(2)}
+                Rs. {inventoryData.totalCostValuation.toFixed(2)}
               </span>
               <span className="block text-[10px] text-slate-400 mt-1">Total wholesale asset value</span>
             </div>
@@ -549,7 +549,7 @@ export default function ReportsPage() {
                 Stock Value at Retail
               </span>
               <span className="text-2xl font-black text-emerald-400">
-                ${inventoryData.totalRetailValuation.toFixed(2)}
+                Rs. {inventoryData.totalRetailValuation.toFixed(2)}
               </span>
               <span className="block text-[10px] text-slate-400 mt-1">Expected consumer sales value</span>
             </div>
@@ -559,7 +559,7 @@ export default function ReportsPage() {
                 Potential Gross Profit
               </span>
               <span className="text-2xl font-black text-cyan-400">
-                ${inventoryData.potentialGrossProfit.toFixed(2)}
+                Rs. {inventoryData.potentialGrossProfit.toFixed(2)}
               </span>
               <span className="block text-[10px] text-slate-400 mt-1">
                 Overall Margin: {inventoryData.potentialMargin.toFixed(1)}%
@@ -591,8 +591,8 @@ export default function ReportsPage() {
                   <tr className="border-b border-slate-800 bg-slate-950/60 text-slate-400 text-[10px] uppercase font-bold tracking-wider">
                     <th className="py-3 px-4">Department / Category</th>
                     <th className="py-3 px-4 text-center">Active Products</th>
-                    <th className="py-3 px-4 text-right">Cost Valuation ($)</th>
-                    <th className="py-3 px-4 text-right">Retail Valuation ($)</th>
+                    <th className="py-3 px-4 text-right">Cost Valuation (PKR)</th>
+                    <th className="py-3 px-4 text-right">Retail Valuation (PKR)</th>
                     <th className="py-3 px-4 text-right">Potential Gross Profit</th>
                   </tr>
                 </thead>
@@ -603,9 +603,9 @@ export default function ReportsPage() {
                       <tr key={cat.name} className="hover:bg-slate-800/30 transition-colors">
                         <td className="py-3 px-4 font-bold text-white">{cat.name}</td>
                         <td className="py-3 px-4 text-center font-bold text-cyan-400">{cat.count} SKUs</td>
-                        <td className="py-3 px-4 text-right font-mono text-slate-300">${cat.totalCost.toFixed(2)}</td>
-                        <td className="py-3 px-4 text-right font-mono font-bold text-white">${cat.totalRetail.toFixed(2)}</td>
-                        <td className="py-3 px-4 text-right font-mono font-black text-emerald-400">${profit.toFixed(2)}</td>
+                        <td className="py-3 px-4 text-right font-mono text-slate-300">Rs. {cat.totalCost.toFixed(2)}</td>
+                        <td className="py-3 px-4 text-right font-mono font-bold text-white">Rs. {cat.totalRetail.toFixed(2)}</td>
+                        <td className="py-3 px-4 text-right font-mono font-black text-emerald-400">Rs. {profit.toFixed(2)}</td>
                       </tr>
                     );
                   })}
@@ -650,8 +650,8 @@ export default function ReportsPage() {
                           <span>{c.cashierName}</span>
                         </td>
                         <td className="py-3 px-4 text-center font-bold text-cyan-400">{c.totalOrders}</td>
-                        <td className="py-3 px-4 text-right font-mono font-black text-white">${c.totalRevenue.toFixed(2)}</td>
-                        <td className="py-3 px-4 text-right font-mono text-slate-300">${c.averageTicket.toFixed(2)}</td>
+                        <td className="py-3 px-4 text-right font-mono font-black text-white">Rs. {c.totalRevenue.toFixed(2)}</td>
+                        <td className="py-3 px-4 text-right font-mono text-slate-300">Rs. {c.averageTicket.toFixed(2)}</td>
                         <td className="py-3 px-4 text-center font-bold text-slate-400">{c.totalShifts}</td>
                         <td className="py-3 px-4 text-right font-mono font-bold">
                           <span
@@ -663,7 +663,7 @@ export default function ReportsPage() {
                                 : "text-blue-400 bg-blue-500/10 border border-blue-500/20"
                             }`}
                           >
-                            {isBalanced ? "Balanced ($0.00)" : `${c.totalVariance >= 0 ? "+" : ""}$${c.totalVariance.toFixed(2)}`}
+                            {isBalanced ? "Balanced (Rs. 0.00)" : `${c.totalVariance >= 0 ? "+" : "-"}Rs. ${Math.abs(c.totalVariance).toFixed(2)}`}
                           </span>
                         </td>
                       </tr>

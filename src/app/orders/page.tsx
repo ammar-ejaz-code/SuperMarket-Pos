@@ -134,7 +134,7 @@ export default function OrdersPage() {
                           </span>
                         </td>
                         <td className="py-3 px-4 text-right font-mono font-black text-white text-sm">
-                          ${o.totalAmount.toFixed(2)}
+                          Rs. {o.totalAmount.toFixed(2)}
                         </td>
                         <td className="py-3 px-4 text-center">
                           <button
@@ -156,8 +156,8 @@ export default function OrdersPage() {
 
       {/* Thermal Receipt Preview Modal */}
       {selectedOrder && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-y-auto animate-in fade-in">
-          <div className="relative max-w-md w-full">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-hidden animate-in fade-in print:static print:bg-transparent print:p-0 print:overflow-visible">
+          <div className="relative max-w-md w-full max-h-[calc(100dvh-2rem)] flex flex-col print:max-h-none">
             <ThermalReceipt
               order={selectedOrder}
               onClose={() => setSelectedOrder(null)}

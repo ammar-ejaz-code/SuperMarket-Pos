@@ -240,7 +240,7 @@ export default function PurchaseOrdersPage() {
         <div className="flex items-center gap-4 text-xs text-slate-400">
           <span>{filtered.length} purchase orders</span>
           <span>·</span>
-          <span>Total Value: <span className="text-white font-bold font-mono">${poTotal.toFixed(2)}</span></span>
+          <span>Total Value: <span className="text-white font-bold font-mono">Rs. {poTotal.toFixed(2)}</span></span>
         </div>
 
         {/* PO List */}
@@ -275,7 +275,7 @@ export default function PurchaseOrdersPage() {
                       {cfg.label}
                     </span>
                     <div className="text-right">
-                      <div className="font-black text-white font-mono text-sm">${po.totalAmount.toFixed(2)}</div>
+                      <div className="font-black text-white font-mono text-sm">Rs. {po.totalAmount.toFixed(2)}</div>
                       <div className="text-[10px] text-slate-500">{po.items.length} lines</div>
                     </div>
                     {/* Status Action Buttons */}
@@ -329,8 +329,8 @@ export default function PurchaseOrdersPage() {
                                 {item.receivedQuantity}
                               </span>
                             </td>
-                            <td className="py-2 text-right font-mono">${item.costPrice.toFixed(2)}</td>
-                            <td className="py-2 text-right font-mono font-bold text-white">${item.subtotal.toFixed(2)}</td>
+                            <td className="py-2 text-right font-mono">Rs. {item.costPrice.toFixed(2)}</td>
+                            <td className="py-2 text-right font-mono font-bold text-white">Rs. {item.subtotal.toFixed(2)}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -418,7 +418,7 @@ export default function PurchaseOrdersPage() {
                             placeholder="Qty" className="w-full px-2 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white font-mono focus:outline-none focus:border-emerald-500" />
                         </div>
                         <div className="col-span-2 text-right font-mono font-bold text-white text-[11px]">
-                          ${(item.costPrice * item.orderedQuantity).toFixed(2)}
+                          Rs. {(item.costPrice * item.orderedQuantity).toFixed(2)}
                         </div>
                         <div className="col-span-1 flex justify-end">
                           <button type="button" onClick={() => removePoItem(idx)} className="p-1 text-slate-500 hover:text-rose-400">
@@ -429,7 +429,7 @@ export default function PurchaseOrdersPage() {
                     ))}
 
                     <div className="flex justify-end pr-1 text-xs font-black text-white">
-                      Total: ${poItems.reduce((s, i) => s + (i.costPrice * i.orderedQuantity), 0).toFixed(2)}
+                      Total: Rs. {poItems.reduce((s, i) => s + (i.costPrice * i.orderedQuantity), 0).toFixed(2)}
                     </div>
                   </div>
                 )}

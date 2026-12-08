@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import {
-  DollarSign,
+  Banknote,
   ShoppingCart,
   Package,
   AlertTriangle,
@@ -108,11 +108,11 @@ export default function DashboardPage() {
                   Total Gross Sales
                 </span>
                 <div className="text-2xl font-black text-white font-mono mt-1 tabular-nums">
-                  ${stats ? stats.totalSales.toFixed(2) : "0.00"}
+                  Rs. {stats ? stats.totalSales.toFixed(2) : "0.00"}
                 </div>
               </div>
               <div className="p-2.5 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                <DollarSign className="size-5" />
+                <Banknote className="size-5" />
               </div>
             </div>
             <div className="mt-3 flex items-center gap-1 text-[11px] text-emerald-400 font-medium">
