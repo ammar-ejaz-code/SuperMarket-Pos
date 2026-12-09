@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Navbar } from "@/components/layout/Navbar";
+import { Sidebar } from "@/components/layout/Sidebar";
 import { ThemeProvider } from "@/components/common/ThemeProvider";
 
 export const metadata: Metadata = {
@@ -33,12 +33,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-slate-950 text-slate-100" suppressHydrationWarning>
+      <body className="min-h-full flex bg-slate-950 text-slate-100" suppressHydrationWarning>
         <ThemeProvider>
-          <div className="print:hidden">
-            <Navbar />
-          </div>
-          <main className="flex-1 flex flex-col">{children}</main>
+          <Sidebar />
+          <main className="flex-1 min-w-0">{children}</main>
         </ThemeProvider>
       </body>
     </html>

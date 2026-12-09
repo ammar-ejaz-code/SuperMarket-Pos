@@ -378,7 +378,7 @@ export default function PosTerminalPage() {
                       className={`text-left p-3 rounded-xl border transition-all flex flex-col justify-between group relative overflow-hidden ${
                         isOut
                           ? "opacity-50 bg-slate-900 border-slate-800 cursor-not-allowed"
-                          : "bg-slate-850 hover:bg-slate-800/90 border-slate-800 hover:border-emerald-500/40 hover:shadow-lg hover:shadow-emerald-950/40 active:scale-[0.98]"
+                            : "bg-slate-850 hover:bg-slate-800 border-slate-700 hover:border-emerald-400 hover:shadow-xl hover:shadow-emerald-950/60 active:scale-[0.98] transition-colors"
                       }`}
                     >
                       {isLow && !isOut && (
