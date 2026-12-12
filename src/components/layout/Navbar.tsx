@@ -218,7 +218,7 @@ export function Navbar() {
                         ? "text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20"
                         : isActive
                         ? "bg-slate-800 text-emerald-400 shadow-sm border border-slate-700"
-                        : "text-slate-300 hover:text-white hover:bg-slate-800/60"
+                        : "text-slate-400 hover:text-emerald-400 hover:bg-slate-800"
                     }`}
                   >
                     <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-emerald-400" : "text-slate-400"}`} />
@@ -242,7 +242,7 @@ export function Navbar() {
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-200 ${
                     isInventoryActive
                       ? "bg-slate-800 text-emerald-400 border border-slate-700"
-                      : "text-slate-300 hover:text-white hover:bg-slate-800/60"
+                      : "text-slate-400 hover:text-emerald-400 hover:bg-slate-800"
                   }`}
                 >
                   <Boxes className="w-3.5 h-3.5 text-slate-400" />
@@ -269,7 +269,7 @@ export function Navbar() {
                           className={`flex items-start gap-2.5 p-2 rounded-xl transition-all ${
                             isActive
                               ? "bg-emerald-500/10 text-emerald-400 font-bold border border-emerald-500/20"
-                              : "text-slate-300 hover:bg-slate-800/70 hover:text-white"
+                              : "text-slate-400 hover:text-emerald-400 hover:bg-slate-800"
                           }`}
                         >
                           <div className={`p-1.5 rounded-lg shrink-0 ${isActive ? "bg-emerald-500/20 text-emerald-400" : "bg-slate-800 text-slate-400"}`}>
@@ -296,7 +296,7 @@ export function Navbar() {
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-200 ${
                     isFinanceActive
                       ? "bg-slate-800 text-emerald-400 border border-slate-700"
-                      : "text-slate-300 hover:text-white hover:bg-slate-800/60"
+                      : "text-slate-400 hover:text-emerald-400 hover:bg-slate-800"
                   }`}
                 >
                   <PieChart className="w-3.5 h-3.5 text-slate-400" />
@@ -323,7 +323,7 @@ export function Navbar() {
                           className={`flex items-start gap-2.5 p-2 rounded-xl transition-all ${
                             isActive
                               ? "bg-emerald-500/10 text-emerald-400 font-bold border border-emerald-500/20"
-                              : "text-slate-300 hover:bg-slate-800/70 hover:text-white"
+                              : "text-slate-400 hover:text-emerald-400 hover:bg-slate-800"
                           }`}
                         >
                           <div className={`p-1.5 rounded-lg shrink-0 ${isActive ? "bg-emerald-500/20 text-emerald-400" : "bg-slate-800 text-slate-400"}`}>
@@ -461,7 +461,7 @@ export function Navbar() {
                       className={`flex items-center gap-2.5 p-3 rounded-xl border text-xs font-semibold ${
                         isActive
                           ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-400"
-                          : "bg-slate-900/60 border-slate-800 text-slate-300"
+                          : "bg-slate-900/60 border-slate-800 text-slate-300 hover:bg-slate-800 hover:text-white"
                       }`}
                     >
                       <Icon className="w-4 h-4" />
@@ -488,7 +488,7 @@ export function Navbar() {
                       className={`flex items-center gap-2.5 p-3 rounded-xl border text-xs font-semibold ${
                         isActive
                           ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-400"
-                          : "bg-slate-900/60 border-slate-800 text-slate-300"
+                          : "bg-slate-900/60 border-slate-800 text-slate-300 hover:bg-slate-800 hover:text-white"
                       }`}
                     >
                       <Icon className="w-4 h-4" />
@@ -515,7 +515,7 @@ export function Navbar() {
                       className={`flex items-center gap-2.5 p-3 rounded-xl border text-xs font-semibold ${
                         isActive
                           ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-400"
-                          : "bg-slate-900/60 border-slate-800 text-slate-300"
+                          : "bg-slate-900/60 border-slate-800 text-slate-300 hover:bg-slate-800 hover:text-white"
                       }`}
                     >
                       <Icon className="w-4 h-4" />

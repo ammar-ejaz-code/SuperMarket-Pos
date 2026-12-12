@@ -89,7 +89,7 @@ export default function PosTerminalPage() {
       if (prodsData.products) setProducts(prodsData.products);
     } catch (err) {
       console.error("Failed to load POS catalog:", err);
-    } fontally: {
+    } finally {
       setIsLoading(false);
     }
   }, []);
@@ -328,7 +328,7 @@ export default function PosTerminalPage() {
               className={`px-3.5 py-1.5 rounded-lg font-semibold whitespace-nowrap transition-all ${
                 selectedCategory === "ALL"
                   ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20"
-                  : "bg-slate-800/80 text-slate-300 hover:bg-slate-700"
+                  : "bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-emerald-300"
               }`}
             >
               All Items ({products.length})
@@ -338,9 +338,9 @@ export default function PosTerminalPage() {
                 key={cat._id}
                 onClick={() => setSelectedCategory(cat._id)}
                 className={`px-3.5 py-1.5 rounded-lg font-semibold whitespace-nowrap transition-all ${
-                  selectedCategory === cat._id
-                    ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700"
+                selectedCategory === cat._id
+                  ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20"
+                  : "bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-emerald-300"
                 }`}
               >
                 {cat.name}
@@ -375,33 +375,33 @@ export default function PosTerminalPage() {
                         showToast(`Added: ${product.name}`);
                       }}
                       disabled={isOut}
-                      className={`text-left p-3 rounded-xl border transition-all flex flex-col justify-between group relative overflow-hidden ${
+                      className={`text-left p-3 border transition-all flex flex-col justify-between group relative overflow-hidden ${
                         isOut
                           ? "opacity-50 bg-slate-900 border-slate-800 cursor-not-allowed"
-                            : "bg-slate-850 hover:bg-slate-800 border-slate-700 hover:border-emerald-400 hover:shadow-xl hover:shadow-emerald-950/60 active:scale-[0.98] transition-colors"
+                          : "bg-slate-850/80 hover:bg-slate-750/90 border-slate-700 hover:border-emerald-400 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/15 active:scale-[0.97] rounded-xl transition-all duration-200"
                       }`}
                     >
                       {isLow && !isOut && (
-                        <span className="absolute top-2 right-2 text-[9px] bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded font-mono font-bold">
+                        <span className="absolute top-2 right-2 z-10 text-[9px] bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded font-mono font-bold border border-amber-500/30">
                           Low: {product.stockQuantity}
                         </span>
                       )}
                       {isOut && (
-                        <span className="absolute top-2 right-2 text-[9px] bg-rose-500/20 text-rose-300 px-1.5 py-0.5 rounded font-mono font-bold">
+                        <span className="absolute top-2 right-2 z-10 text-[9px] bg-rose-500/20 text-rose-300 px-1.5 py-0.5 rounded font-mono font-bold border border-rose-500/30">
                           Out of stock
                         </span>
                       )}
 
-                      <div>
-                        <div className="text-[10px] font-mono text-emerald-400/90 tracking-wider">
+                      <div className="flex-1">
+                        <div className="text-[10px] font-mono text-emerald-400/90 tracking-wider mb-1">
                           {product.barcode}
                         </div>
-                        <h3 className="font-semibold text-xs text-slate-100 line-clamp-2 mt-1 group-hover:text-emerald-300 transition-colors">
+                        <h3 className="font-semibold text-xs text-slate-100 line-clamp-2 mt-0.5 group-hover:text-emerald-300 transition-colors">
                           {product.name}
                         </h3>
                       </div>
 
-                      <div className="mt-3 flex items-baseline justify-between pt-2 border-t border-slate-800">
+                      <div className="mt-3 flex items-baseline justify-between pt-2 border-t border-slate-800/60">
                         <span className="text-sm font-black text-white">
                           Rs. {product.sellingPrice.toFixed(2)}
                         </span>
@@ -472,7 +472,7 @@ export default function PosTerminalPage() {
                 }}
                 disabled={items.length === 0}
                 title="Hold Order (F4)"
-                className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-750 text-slate-300 disabled:opacity-40 text-xs font-medium flex items-center gap-1 transition-colors"
+                className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 hover:text-white text-slate-300 disabled:opacity-40 text-xs font-medium flex items-center gap-1 transition-colors"
               >
                 <PauseCircle className="w-3.5 h-3.5" /> Hold
               </button>
@@ -560,7 +560,7 @@ export default function PosTerminalPage() {
                     <div className="flex items-center gap-1 bg-slate-900 rounded-lg p-0.5 border border-slate-700">
                       <button
                         onClick={() => updateQuantity(item.product._id, item.quantity - 1)}
-                        className="w-6 h-6 flex items-center justify-center rounded bg-slate-800 hover:bg-slate-700 text-slate-300"
+                        className="w-6 h-6 flex items-center justify-center rounded bg-slate-800 hover:bg-slate-600 hover:text-white text-slate-300"
                       >
                         <Minus className="w-3 h-3" />
                       </button>
@@ -575,7 +575,7 @@ export default function PosTerminalPage() {
                       />
                       <button
                         onClick={() => updateQuantity(item.product._id, item.quantity + 1)}
-                        className="w-6 h-6 flex items-center justify-center rounded bg-slate-800 hover:bg-slate-700 text-slate-300"
+                        className="w-6 h-6 flex items-center justify-center rounded bg-slate-800 hover:bg-slate-600 hover:text-white text-slate-300"
                       >
                         <Plus className="w-3 h-3" />
                       </button>
@@ -705,7 +705,7 @@ export default function PosTerminalPage() {
                     className={`py-2.5 px-3 rounded-xl border flex flex-col items-center gap-1 font-semibold transition-all ${
                       paymentMethod === "CASH"
                         ? "bg-emerald-500/15 border-emerald-500 text-emerald-400 shadow-sm"
-                        : "bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-750"
+                        : "bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700 hover:text-emerald-300"
                     }`}
                   >
                     <Banknote className="w-4 h-4" />
@@ -716,7 +716,7 @@ export default function PosTerminalPage() {
                     className={`py-2.5 px-3 rounded-xl border flex flex-col items-center gap-1 font-semibold transition-all ${
                       paymentMethod === "CARD"
                         ? "bg-emerald-500/15 border-emerald-500 text-emerald-400 shadow-sm"
-                        : "bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-750"
+                        : "bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700 hover:text-emerald-300"
                     }`}
                   >
                     <CreditCard className="w-4 h-4" />
@@ -727,7 +727,7 @@ export default function PosTerminalPage() {
                     className={`py-2.5 px-3 rounded-xl border flex flex-col items-center gap-1 font-semibold transition-all ${
                       paymentMethod === "SPLIT"
                         ? "bg-emerald-500/15 border-emerald-500 text-emerald-400 shadow-sm"
-                        : "bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-750"
+                        : "bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700 hover:text-emerald-300"
                     }`}
                   >
                     <Sparkles className="w-4 h-4" />
@@ -757,7 +757,7 @@ export default function PosTerminalPage() {
                       <button
                         key={amt}
                         onClick={() => setCashReceived(amt.toString())}
-                        className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-[11px] font-mono font-bold text-slate-200 border border-slate-700"
+                        className="px-2.5 py-1 bg-slate-800 hover:bg-slate-600 hover:text-white rounded-lg text-[11px] font-mono font-bold text-slate-200 border border-slate-700"
                       >
                         Rs. {amt}
                       </button>

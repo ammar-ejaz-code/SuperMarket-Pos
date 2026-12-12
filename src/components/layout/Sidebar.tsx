@@ -223,7 +223,7 @@ export function Sidebar() {
                     } ${
                       active
                         ? "bg-emerald-500 text-slate-950 font-bold shadow-sm"
-                        : "text-slate-300 hover:text-white hover:bg-slate-800/70"
+                        : "text-slate-400 hover:text-emerald-400 hover:bg-slate-800"
                     }`}
                   >
                     <Icon
@@ -369,7 +369,7 @@ export function Sidebar() {
                     className={`w-full text-left p-2 rounded-xl flex items-center justify-between transition-colors ${
                       userRole === r.role
                         ? "bg-emerald-500/15 text-emerald-500 font-bold"
-                        : "text-slate-300 hover:bg-slate-800/70"
+                        : "text-slate-400 hover:text-emerald-400 hover:bg-slate-800"
                     }`}
                   >
                     <div>
